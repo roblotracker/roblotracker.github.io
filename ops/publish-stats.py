@@ -13,6 +13,7 @@ BOT_STATS = "http://127.0.0.1:8000/public-stats"
 BOT_COMMUNITY = "http://127.0.0.1:8000/site-community"
 GITHUB_REMOTE = "ssh://git@ssh.github.com:443/Duncanmmm123/roblotracker-stats.git"
 FIELDS = ("tracked_accounts", "discord_servers")
+MEMBERSHIP_FIELD = "discord_memberships"
 HEARTBEAT = timedelta(minutes=5)
 
 config = Path.home() / ".config/rt-site-stats"
@@ -52,7 +53,11 @@ def read_counts() -> dict[str, int]:
     raw = read_bot_json(BOT_STATS, limit=4096, timeout=5)
     if not isinstance(raw, dict) or any(type(raw.get(key)) is not int or not 0 <= raw[key] <= 2**53 - 1 for key in FIELDS):
         raise ValueError("Invalid count format")
-    return {key: raw[key] for key in FIELDS}
+    counts = {key: raw[key] for key in FIELDS}
+    memberships = raw.get(MEMBERSHIP_FIELD)
+    if type(memberships) is int and 0 <= memberships <= 2**53 - 1:
+        counts[MEMBERSHIP_FIELD] = memberships
+    return counts
 
 
 def read_community() -> dict:
@@ -78,7 +83,11 @@ def recent_snapshot(path: Path, counts: dict, now: datetime) -> bool:
         current = json.loads(path.read_text(encoding="utf-8"))
         stamp = datetime.fromisoformat(current["updated_at"].replace("Z", "+00:00"))
         age = now - stamp
-        return all(current[key] == value for key, value in counts.items()) and timedelta(0) <= age < HEARTBEAT
+        return (
+            current.get(MEMBERSHIP_FIELD) == counts.get(MEMBERSHIP_FIELD)
+            and all(current[key] == value for key, value in counts.items())
+            and timedelta(0) <= age < HEARTBEAT
+        )
     except (OSError, KeyError, AttributeError, ValueError, TypeError):
         return False
 
