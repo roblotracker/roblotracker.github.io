@@ -539,6 +539,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 .install-intro p { max-width: 27rem; margin: 1.05rem auto 0; text-wrap: pretty; }
 .install-action { margin-top: 1.35rem; }
+.install-page .install-action[hidden] { display: none; }
+.install-dashboard-link { display: inline-block; margin-top: .85rem; font-weight: 650; }
 .install-page .install-intro { padding-block: clamp(3rem, 7vw, 5.6rem); }
 .install-title-break { display: none; }
 .install-page .install-intro .install-permission {

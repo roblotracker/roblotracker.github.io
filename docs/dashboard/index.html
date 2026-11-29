@@ -10,8 +10,8 @@
   <title>Tracker dashboard | RobloTracker</title>
   <link rel="icon" href="../assets/rt-logo.webp" type="image/webp">
   <link rel="stylesheet" href="../assets/site.css?v=button-feedback">
-  <link rel="stylesheet" href="../assets/dashboard.css?v=history-browser">
-  <script src="../assets/dashboard.js?v=history-browser" type="module"></script>
+  <link rel="stylesheet" href="../assets/dashboard.css?v=site-handoff">
+  <script src="../assets/dashboard.js?v=site-handoff" type="module"></script>
 </head>
 <body class="dashboard-page">
   <a class="skip" href="#content">Skip to dashboard</a>
@@ -82,11 +82,15 @@
             <p class="dashboard-note">Keep this tab open. Only use a code you created yourself.</p>
           </div>
         </details>
+        <p>New to RobloTracker? <a href="../install/">Add it to Discord</a>.</p>
         <noscript><p>Enable JavaScript to unlock the dashboard.</p></noscript>
       </div>
     </section>
     <section id="servers" class="server-library" aria-labelledby="servers-title" hidden>
-      <h1 id="servers-title">Your servers</h1>
+      <div class="server-heading">
+        <h1 id="servers-title">Your servers</h1>
+        <button id="refresh-servers" class="button small secondary" type="button" hidden>Refresh servers with Discord</button>
+      </div>
       <div id="server-toolbar" class="server-toolbar" hidden>
         <p id="server-count" role="status"></p>
         <div class="server-search">
@@ -96,7 +100,7 @@
       </div>
       <ul id="server-list" class="server-list"></ul>
       <div id="servers-empty" hidden>
-        <p>You don’t share any tracking servers with RobloTracker yet.</p>
+        <p>You don’t share any tracking servers with RobloTracker yet. If you recently joined a server that uses RT, refresh your list with Discord.</p>
         <a href="../install/" class="button secondary">Add to Discord</a>
       </div>
       <div id="servers-no-match" hidden>

@@ -1,58 +1,72 @@
 (() => {
-  const form = document.querySelector("#install-verification");
-  if (!form || form.hidden || !form.dataset.sitekey || !form.dataset.verifier) return;
+  const install = document.querySelector("#install-verification");
+  if (!install || !install.dataset.sitekey || !install.dataset.verifier) return;
 
-  const button = form.querySelector("button");
-  const status = form.querySelector("#install-status");
-  const challenge = form.querySelector("#install-challenge");
+  const retry = document.querySelector("#install-retry");
+  const discordLink = document.querySelector("#install-discord");
+  const status = document.querySelector("#install-status");
+  const challenge = document.querySelector("#install-challenge");
   let widget;
-  let token = "";
   let pending = false;
 
-  const reset = message => {
-    token = "";
-    button.disabled = true;
+  function offerRetry(message) {
+    if (discordLink.hasAttribute("href")) return;
     status.textContent = message;
-  };
+    retry.hidden = false;
+    retry.disabled = false;
+  }
 
-  reset("Loading the security check…");
-  const script = document.createElement("script");
-  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-  script.async = true;
-  script.onerror = () => reset("The security check couldn’t load. Reload this page to try again.");
-  script.onload = () => {
+  function showChallenge() {
     try {
+      if (widget !== undefined) {
+        window.turnstile.reset(widget);
+        return;
+      }
       widget = window.turnstile.render(challenge, {
-        sitekey: form.dataset.sitekey,
+        sitekey: install.dataset.sitekey,
         action: "rt_install",
         theme: "dark",
         size: "flexible",
         appearance: "always",
-        callback: response => {
-          token = response;
-          status.textContent = "";
-          button.disabled = pending;
+        callback: verify,
+        "expired-callback": () => {
+          if (!pending) offerRetry("The security check expired. Please try again.");
         },
-        "expired-callback": () => reset("The security check expired. Please try again."),
         "error-callback": () => {
-          reset("The security check couldn’t finish. Please try again.");
+          if (!pending) offerRetry("The security check couldn’t finish. Please try again.");
           return true;
         },
       });
     } catch {
-      reset("The security check couldn’t load. Reload this page to try again.");
+      offerRetry("The security check couldn’t load. Please try again.");
     }
-  };
-  document.head.append(script);
+  }
 
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (!token || pending) return;
+  function startCheck() {
+    retry.disabled = true;
+    status.textContent = "Loading the security check…";
+    if (window.turnstile) {
+      showChallenge();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onerror = () => {
+      script.remove();
+      offerRetry("The security check couldn’t load. Please try again.");
+    };
+    script.onload = showChallenge;
+    document.head.append(script);
+  }
+
+  async function verify(token) {
+    if (!token || pending || discordLink.hasAttribute("href")) return;
     pending = true;
-    button.disabled = true;
-    status.textContent = "Verifying…";
+    retry.disabled = true;
+    status.textContent = "Completing the security check…";
     try {
-      const response = await fetch(form.dataset.verifier, {
+      const response = await fetch(install.dataset.verifier, {
         method: "POST",
         headers: { "Content-Type": "text/plain" },
         credentials: "omit",
@@ -63,14 +77,23 @@
       const data = await response.json();
       const redirect = new URL(data.redirect);
       if (redirect.origin !== "https://discord.com" || redirect.pathname !== "/oauth2/authorize" ||
+          redirect.username || redirect.password ||
           redirect.searchParams.get("client_id") !== "1561527919375814709") {
         throw new Error("Invalid install link");
       }
-      window.location.assign(redirect.href);
+      discordLink.href = redirect.href;
+      discordLink.hidden = false;
+      if (document.activeElement === retry) discordLink.focus();
+      retry.hidden = true;
+      challenge.hidden = true;
+      status.textContent = "";
     } catch {
+      offerRetry("Verification didn’t finish. Please try again.");
+    } finally {
       pending = false;
-      reset("Verification didn’t finish. Complete the security check and try again.");
-      window.turnstile.reset(widget);
     }
-  });
+  }
+
+  retry.addEventListener("click", startCheck);
+  startCheck();
 })();

@@ -593,7 +593,7 @@ byId("pair").addEventListener("click", async event => {
   }
 });
 
-byId("sign-in").addEventListener("click", async event => {
+async function startDiscordSignIn(event) {
   const button = event.currentTarget;
   button.disabled = true;
   try {
@@ -604,10 +604,15 @@ byId("sign-in").addEventListener("click", async event => {
     sessionStorage.setItem(oauthKey, JSON.stringify({ proof: result.proof, hash: location.hash }));
     location.assign(address.href);
   } catch {
-    status.textContent = "Couldn’t start Discord sign-in. Try again or use a one-time code.";
+    status.textContent = button.id === "refresh-servers"
+      ? "Couldn’t refresh your Discord server list. Try again in a moment."
+      : "Couldn’t start Discord sign-in. Try again or use a one-time code.";
     button.disabled = false;
   }
-});
+}
+
+byId("sign-in").addEventListener("click", startDiscordSignIn);
+byId("refresh-servers").addEventListener("click", startDiscordSignIn);
 
 async function finishSignIn() {
   const handoff = new URLSearchParams(location.hash.slice(1)).get("oauth");
@@ -638,6 +643,7 @@ async function showSignInOptions() {
   try {
     const result = await post("/capabilities", {}, null);
     byId("sign-in").hidden = !result.discordSignIn;
+    byId("refresh-servers").hidden = !result.discordSignIn;
     byId("oauth-unavailable").hidden = Boolean(result.discordSignIn);
     if (!result.discordSignIn) showCodeSignIn();
   } catch {

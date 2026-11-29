@@ -169,6 +169,7 @@
 .server-toolbar p { color: var(--desk-muted); font-size: .92rem; }
 .server-search { flex: 0 1 19rem; }
 .server-search input { width: 100%; }
+.server-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1rem; }
 .dashboard-empty, #servers-no-match, #servers-empty { padding: 1.25rem; border: 1px dashed #485575; border-radius: .75rem; color: var(--desk-muted); }
 
 .dashboard[data-panel="access"] { display: block; }
