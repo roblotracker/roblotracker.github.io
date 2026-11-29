@@ -10,7 +10,7 @@
   <title>RobloTracker | Roblox alerts for Discord</title>
   <link rel="icon" type="image/webp" href="assets/rt-logo.webp">
   <script src="assets/page-progress.js?v=1" async></script>
-  <link rel="stylesheet" href="assets/site.css?v=dashboard-button">
+  <link rel="stylesheet" href="assets/site.css?v=command-guide-layout">
   <script src="assets/site.js?v=command-directory" defer></script>
 </head>
 <body class="landing-page">
@@ -39,7 +39,7 @@
         <p>Get activity and profile updates in a dedicated Discord channel. Decide which changes ping your team.</p>
         <div class="actions">
           <a class="button" href="install/" aria-label="Install RobloTracker"><img src="assets/discord.svg" alt="" width="22" height="22">Add</a>
-          <a class="button secondary dashboard-shortcut" href="dashboard/"><span class="dashboard-shortcut-icon"><img src="assets/dashboard-mark.png?v=grid" alt="" width="26" height="26"></span>Dashboard</a>
+          <a class="button secondary dashboard-shortcut" href="dashboard/"><img src="assets/dashboard-mark.png?v=grid" alt="" width="26" height="26">Open dashboard</a>
           <a class="button secondary explore-button" href="#features">Explore features</a>
         </div>
       </div>
@@ -128,29 +128,44 @@
       </div>
     </section>
 
-    <section class="section wrap split" id="commands" aria-labelledby="commands-title">
+    <section class="section wrap" id="commands" aria-labelledby="commands-title">
       <div class="section-intro">
         <h2 id="commands-title">Commands</h2>
         <p>Browse commands here or open <code>/help</code> in Discord.</p>
-        <p><a href="dashboard/">Open the private dashboard</a></p>
       </div>
       <details class="command-directory">
-        <summary>Command list</summary>
-        <dl class="rows commands">
-          <div><dt><code>/track-account</code></dt><dd>Add a profile by Roblox username or ID.</dd></div>
-          <div><dt><code>/tracked-accounts</code></dt><dd>Browse the trackers you have access to.</dd></div>
-          <div id="command-track-info"><dt><code>/track-info</code></dt><dd>Browse a profile and its available public data.</dd></div>
-          <div id="command-tracker-dashboard"><dt><code>/tracker-dashboard [code]</code></dt><dd>Open the private dashboard. Use your Discord account or a one-time browser code, then browse tracker channels you can read.</dd></div>
-          <div id="command-user-history"><dt><code>/user-history</code></dt><dd>Read saved alerts for a tracked account.</dd></div>
-          <div id="command-insights"><dt><code>/insights weekly</code></dt><dd>See seven days of observed sessions and notable changes.</dd></div>
-          <div><dt><code>/insights compare</code></dt><dd>Compare the saved public connections of two trackers.</dd></div>
-          <div><dt><code>/settings</code></dt><dd>Choose account monitors and server defaults.</dd></div>
-          <div id="command-alerts"><dt><code>/alerts settings</code></dt><dd>Choose which changes ping your saved recipients.</dd></div>
-          <div><dt><code>/alerts recipients list</code></dt><dd>See who is on the tracker’s ping list.</dd></div>
-          <div><dt><code>/status</code></dt><dd>Check tracker coverage and alert delivery.</dd></div>
-          <div><dt><code>/rebuild-channel</code></dt><dd>Repair a missing or inaccessible tracker channel.</dd></div>
-          <div><dt><code>/untrack-account</code></dt><dd>Stop tracking an account in your server.</dd></div>
-        </dl>
+        <summary>Command guide</summary>
+        <div class="command-groups">
+          <section aria-labelledby="commands-accounts">
+            <h3 id="commands-accounts">Track accounts</h3>
+            <dl class="commands">
+              <div><dt><code>/track-account</code></dt><dd>Add a profile by Roblox username or ID.</dd></div>
+              <div><dt><code>/tracked-accounts</code></dt><dd>Browse trackers you can access.</dd></div>
+              <div id="command-track-info"><dt><code>/track-info</code></dt><dd>View saved Roblox profile data.</dd></div>
+              <div id="command-tracker-dashboard"><dt><code>/tracker-dashboard</code></dt><dd>Open your private web dashboard.</dd></div>
+              <div><dt><code>/untrack-account</code></dt><dd>Stop tracking an account in your server.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="commands-history">
+            <h3 id="commands-history">Alerts and history</h3>
+            <dl class="commands">
+              <div id="command-user-history"><dt><code>/user-history</code></dt><dd>Read saved alerts for an account.</dd></div>
+              <div id="command-insights"><dt><code>/insights weekly</code></dt><dd>Review observed sessions and notable changes.</dd></div>
+              <div><dt><code>/insights compare</code></dt><dd>Compare public connections for two profiles.</dd></div>
+              <div id="command-alerts"><dt><code>/alerts settings</code></dt><dd>Choose which changes send a ping.</dd></div>
+              <div><dt><code>/alerts recipients list</code></dt><dd>See who receives pings for a tracker.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="commands-server">
+            <h3 id="commands-server">Manage your server</h3>
+            <dl class="commands">
+              <div><dt><code>/setup</code></dt><dd>Check Discord permissions and set up alerts.</dd></div>
+              <div><dt><code>/settings</code></dt><dd>Change tracker and server defaults.</dd></div>
+              <div><dt><code>/status</code></dt><dd>Check tracker coverage and alert delivery.</dd></div>
+              <div><dt><code>/rebuild-channel</code></dt><dd>Repair a missing tracker channel.</dd></div>
+            </dl>
+          </section>
+        </div>
       </details>
     </section>
 

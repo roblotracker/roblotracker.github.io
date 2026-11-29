@@ -159,19 +159,12 @@ section[id] { scroll-margin-top: 1.5rem; }
 .hero .dashboard-shortcut {
   min-width: 0;
   gap: .6rem;
-  background: #1b294c;
-  border-color: #7187b8;
+  background: #182849;
+  border-color: #7898d5;
+  color: #edf4ff;
 }
 .hero .dashboard-shortcut:hover { background: #263a64; border-color: #acc4f8; }
-.dashboard-shortcut-icon {
-  display: grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: .4rem;
-  background: #bcd7ff;
-}
-.hero .dashboard-shortcut img { width: 1.45rem; height: 1.45rem; }
+.hero .dashboard-shortcut img { width: 1.65rem; height: 1.65rem; filter: invert(1); }
 .hero-scroll {
   display: grid;
   place-items: center;
@@ -253,7 +246,21 @@ section[id] { scroll-margin-top: 1.5rem; }
   border-radius: .65rem;
 }
 .command-directory > summary:hover { background: #202d49; }
-.command-directory > .commands { margin-top: .75rem; }
+.command-directory { margin-top: 1.4rem; }
+.command-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.3rem;
+  margin-top: 1.15rem;
+}
+.command-groups > section { min-width: 0; }
+.command-groups h3 { font-size: 1.05rem; padding: .8rem 0; }
+.command-groups .commands > div { padding: .8rem 0; border-top: 1px solid var(--line); }
+.command-groups .commands dd { margin-top: .3rem; font-size: .9rem; }
+.command-groups .commands > div:target { background: #27375c; border-radius: .4rem; padding-inline: .5rem; }
+@media (max-width: 670px) {
+  .command-groups { grid-template-columns: minmax(0, 1fr); }
+}
 .support { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
 .support .button { flex: none; }
 
@@ -319,6 +326,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 @media (max-width: 360px) {
   .hero .actions .button { padding-inline: .5rem; font-size: .88rem; }
+  .hero .actions .dashboard-shortcut { gap: .25rem; font-size: .84rem; }
+  .hero .dashboard-shortcut img { width: 1.4rem; height: 1.4rem; }
 }
 @media (max-width: 670px) {
   .landing-page { --nav-offset: 7.4rem; }
