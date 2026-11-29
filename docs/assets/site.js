@@ -105,6 +105,7 @@
   const stats = document.querySelector(".stats-strip");
   if (!stats) return;
   const fields = Array.from(stats.querySelectorAll("[data-stat]"));
+  const membershipStatus = stats.querySelector("#membership-stale");
   const format = new Intl.NumberFormat();
   const developerList = document.querySelector(".developer-list");
   const developerTemplate = document.querySelector("#developer-profile-template");
@@ -170,11 +171,11 @@
     const { body: totals } = await getJSON(url, accept);
     const stamp = Date.parse(totals?.updated_at);
     const age = now - stamp;
-    if (!Number.isFinite(age) || age < -300_000 || age > 1_200_000 || stamp < latest ||
+    if (!Number.isFinite(age) || age < -300_000 || stamp < latest ||
         !["tracked_accounts", "discord_servers"].every(key => Number.isSafeInteger(totals[key]) && totals[key] >= 0)) {
       throw new Error("Invalid or stale stats");
     }
-    return { totals, stamp };
+    return { totals, stamp, fresh: age <= 1_200_000 };
   }
 
   async function showStats() {
@@ -189,14 +190,27 @@
       let data;
       try {
         data = await getTotals(endpoint, "application/vnd.github.raw+json", now);
-      } catch (error) {
-        if (typeof fallback !== "string" || !fallback) throw error;
-        data = await getTotals(fallback, "application/json", now);
+      } catch {
+        // The public file remains available if the GitHub API fails.
       }
-      const { totals, stamp } = data;
+      if (!data?.fresh && typeof fallback === "string" && fallback) {
+        try {
+          const backup = await getTotals(fallback, "application/json", now);
+          if (!data || backup.stamp >= data.stamp) data = backup;
+        } catch {
+          // Keep the validated snapshot from the primary endpoint if it has one.
+        }
+      }
+      if (!data) return;
+      const { totals, stamp, fresh } = data;
       fields.forEach(node => {
-        const value = totals[node.dataset.stat];
+        const key = node.dataset.stat;
+        if (!fresh && key !== "discord_memberships") return;
+        const value = totals[key];
         if (!Number.isSafeInteger(value) || value < 0) return;
+        if (key === "discord_memberships" && membershipStatus) {
+          membershipStatus.hidden = fresh && totals.discord_memberships_stale !== true;
+        }
         const formatted = format.format(value);
         if (node.textContent === formatted) return;
         node.textContent = formatted;
@@ -208,7 +222,7 @@
           );
         }
       });
-      showDevelopers(totals.developers);
+      if (fresh) showDevelopers(totals.developers);
       latest = stamp;
     } catch {
       // Keep the last validated numbers and developer roster.

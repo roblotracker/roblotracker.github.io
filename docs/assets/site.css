@@ -490,6 +490,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 .stats-counts > div + div { border-left: 1px solid #34405c; }
 .stats-counts dt { color: #c3cdeb; font-size: .93rem; }
+#membership-stale:not([hidden]) { display: block; color: var(--muted); }
 .stats-counts dd {
   color: #e9efff;
   font-size: clamp(1.8rem, 4.5vw, 2.8rem);
@@ -557,7 +558,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 #install-permission strong { color: var(--ink); }
 .install-action { min-width: min(15rem, 100%); max-width: 100%; }
 .install-page .install-action[hidden] { display: none; }
-.install-dashboard-link { display: inline-block; margin-top: .6rem; padding-block: .35rem; font-weight: 650; }
+.install-intro .install-links { margin-top: 1rem; font-size: .95rem; }
+.install-links a { font-weight: 650; }
 #install-verification { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .45rem; margin-top: 1.1rem; }
 #install-challenge { width: min(100%, 304px); }
 #install-challenge:empty { display: none; }

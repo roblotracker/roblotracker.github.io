@@ -14,6 +14,7 @@ BOT_COMMUNITY = "http://127.0.0.1:8000/site-community"
 GITHUB_REMOTE = "ssh://git@ssh.github.com:443/Duncanmmm123/roblotracker-stats.git"
 FIELDS = ("tracked_accounts", "discord_servers")
 MEMBERSHIP_FIELD = "discord_memberships"
+MEMBERSHIP_STALE = "discord_memberships_stale"
 HEARTBEAT = timedelta(minutes=5)
 
 config = Path.home() / ".config/rt-site-stats"
@@ -50,7 +51,7 @@ def read_bot_json(url: str, *, limit: int, timeout: int):
 
 
 def read_counts() -> dict[str, int]:
-    raw = read_bot_json(BOT_STATS, limit=4096, timeout=5)
+    raw = read_bot_json(BOT_STATS, limit=4096, timeout=7)
     if not isinstance(raw, dict) or any(type(raw.get(key)) is not int or not 0 <= raw[key] <= 2**53 - 1 for key in FIELDS):
         raise ValueError("Invalid count format")
     counts = {key: raw[key] for key in FIELDS}
@@ -58,6 +59,13 @@ def read_counts() -> dict[str, int]:
     if type(memberships) is int and 0 <= memberships <= 2**53 - 1:
         counts[MEMBERSHIP_FIELD] = memberships
     return counts
+
+
+def retain_memberships(counts: dict, previous: dict) -> None:
+    memberships = previous.get(MEMBERSHIP_FIELD)
+    if MEMBERSHIP_FIELD not in counts and type(memberships) is int and 0 <= memberships <= 2**53 - 1:
+        counts[MEMBERSHIP_FIELD] = memberships
+        counts[MEMBERSHIP_STALE] = True
 
 
 def read_community() -> dict:
@@ -85,6 +93,7 @@ def recent_snapshot(path: Path, counts: dict, now: datetime) -> bool:
         age = now - stamp
         return (
             current.get(MEMBERSHIP_FIELD) == counts.get(MEMBERSHIP_FIELD)
+            and current.get(MEMBERSHIP_STALE) == counts.get(MEMBERSHIP_STALE)
             and all(current[key] == value for key, value in counts.items())
             and timedelta(0) <= age < HEARTBEAT
         )
@@ -106,14 +115,17 @@ def main() -> None:
     snapshot = checkout / "public-stats.json"
     now = datetime.now(timezone.utc)
     try:
+        previous = json.loads(snapshot.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        previous = {}
+    if not isinstance(previous, dict):
+        previous = {}
+    retain_memberships(counts, previous)
+    try:
         counts.update(read_community())
     except (OSError, ValueError, TypeError, KeyError):
         print("Support community unavailable. Kept its last verified snapshot.")
-        try:
-            last = json.loads(snapshot.read_text(encoding="utf-8"))
-            counts.update({key: last[key] for key in ("support_members", "developers") if key in last})
-        except (OSError, ValueError, TypeError):
-            pass
+        counts.update({key: previous[key] for key in ("support_members", "developers") if key in previous})
     if recent_snapshot(snapshot, counts, now) and not git("rev-list", "origin/main..HEAD", capture=True):
         print("The published counts are current.")
         return
