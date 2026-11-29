@@ -4,6 +4,7 @@
 
   const retry = document.querySelector("#install-retry");
   const discordLink = document.querySelector("#install-discord");
+  const newTabNote = document.querySelector("#install-new-tab");
   const status = document.querySelector("#install-status");
   const challenge = document.querySelector("#install-challenge");
   let widget;
@@ -83,6 +84,7 @@
       }
       discordLink.href = redirect.href;
       discordLink.hidden = false;
+      newTabNote.hidden = false;
       if (document.activeElement === retry) discordLink.focus();
       retry.hidden = true;
       challenge.hidden = true;

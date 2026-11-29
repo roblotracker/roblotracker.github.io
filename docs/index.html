@@ -10,8 +10,8 @@
   <title>RobloTracker | Roblox alerts for Discord</title>
   <link rel="icon" type="image/webp" href="assets/rt-logo.webp">
   <script src="assets/page-progress.js?v=1" async></script>
-  <link rel="stylesheet" href="assets/site.css?v=rt-brand-refresh">
-  <script src="assets/site.js?v=command-directory" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=install-and-guide">
+  <script src="assets/site.js?v=install-and-guide" defer></script>
 </head>
 <body class="landing-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <img class="hero-logo" src="assets/rt-logo.webp" alt="" width="120" height="120" fetchpriority="high">
-        <h1 id="hero-title">Roblox activity.<br><span>Right in Discord.</span></h1>
+        <h1 id="hero-title">Track Roblox activity<br><span>in Discord</span></h1>
         <p>Follow game sessions, profile changes, and friend activity. Pick what your server tracks and who gets pinged.</p>
         <div class="actions">
           <a class="button" href="install/" aria-label="Install RobloTracker"><img src="assets/discord.svg" alt="" width="22" height="22">Add</a>
@@ -66,39 +66,38 @@
       <header class="features-header">
         <div>
           <h2 id="features-title">Explore features</h2>
-          <p>Choose what to track, then review updates in Discord or your private dashboard.</p>
         </div>
         <a href="#setup" class="section-link">Set up your first tracker<span aria-hidden="true">↓</span></a>
       </header>
       <div class="feature-list">
         <section class="feature-row" id="activity" aria-labelledby="activity-title">
           <h3 id="activity-title">Game activity</h3>
-          <p>See when a profile goes online, enters Studio, or joins or leaves a game. RT includes game names when Roblox returns them and estimates how long a session lasted.</p>
+          <p>See when a profile comes online, opens Studio, or joins or leaves a game. Check estimated session lengths in the dashboard.</p>
           <a class="feature-link" href="dashboard/">Tracker dashboard<span aria-hidden="true">→</span></a>
         </section>
         <section class="feature-row" id="profile" aria-labelledby="profile-title">
           <h3 id="profile-title">Profile and avatar</h3>
-          <p>Get updates when a username, display name, bio, or avatar changes. Avatar alerts can include a side-by-side preview when both images are available.</p>
+          <p>See username, bio, and avatar changes. Avatar alerts show a before-and-after preview when both images are available.</p>
           <a class="feature-link" href="#command-track-info"><code>/track-info</code><span aria-hidden="true">→</span></a>
         </section>
         <section class="feature-row" id="social" aria-labelledby="social-title">
           <h3 id="social-title">Friends and collections</h3>
-          <p>Browse available friends, badges, groups, outfits, and favorites. RT names friends in alerts when Roblox returns complete lists and shows counts when that’s all it receives.</p>
+          <p>Browse public friends, badges, groups, outfits, and favorites when Roblox makes them available.</p>
           <a class="feature-link" href="#command-track-info"><code>/track-info</code><span aria-hidden="true">→</span></a>
         </section>
         <section class="feature-row" id="delivery" aria-labelledby="delivery-title">
           <h3 id="delivery-title">Alert controls</h3>
-          <p>Choose which changes can ping people, who gets notified, and how often a repeat alert can go out. Each tracker gets a dedicated Discord channel.</p>
+          <p>Choose which changes send a ping, who receives it, and how long to wait before sending another.</p>
           <a class="feature-link" href="#command-alerts"><code>/alerts settings</code><span aria-hidden="true">→</span></a>
         </section>
         <section class="feature-row" id="history" aria-labelledby="history-title">
           <h3 id="history-title">Alert history</h3>
-          <p>Find previously delivered alerts by Roblox account. Server managers can use <code>/status</code> to check tracker coverage and channel delivery.</p>
+          <p>Find delivered alerts by Roblox account. Use <code>/status</code> to check whether Discord channels are receiving alerts.</p>
           <a class="feature-link" href="#command-user-history"><code>/user-history</code><span aria-hidden="true">→</span></a>
         </section>
         <section class="feature-row" id="data-controls" aria-labelledby="data-controls-title">
           <h3 id="data-controls-title">Profile removal</h3>
-          <p>If you own a tracked Roblox profile, start with <code>/privacy remove</code> to verify ownership and send a private removal request to RT’s team.</p>
+          <p>Use <code>/privacy remove</code> to verify ownership of your Roblox profile and request removal privately.</p>
           <a class="feature-link" href="privacy.html#requests">Data removal guide<span aria-hidden="true">→</span></a>
         </section>
       </div>
@@ -141,13 +140,17 @@
       </div>
       <details class="command-directory">
         <summary>Command guide</summary>
+        <div class="command-search" hidden>
+          <label for="command-search">Find a command</label>
+          <input id="command-search" type="search" placeholder="Try “avatar” or “/alerts”" autocomplete="off">
+        </div>
         <div class="command-groups">
           <section aria-labelledby="commands-accounts">
             <h3 id="commands-accounts">Track accounts</h3>
             <dl class="commands">
               <div><dt><code>/track-account</code></dt><dd>Add a profile by Roblox username or ID.</dd></div>
               <div><dt><code>/tracked-accounts</code></dt><dd>Browse trackers you can access.</dd></div>
-              <div id="command-track-info"><dt><code>/track-info</code></dt><dd>View saved Roblox profile data.</dd></div>
+              <div id="command-track-info"><dt><code>/track-info</code></dt><dd>Browse saved Roblox profile, avatar, and friend data.</dd></div>
               <div id="command-tracker-dashboard"><dt><code>/tracker-dashboard</code></dt><dd>Open your private web dashboard.</dd></div>
               <div><dt><code>/untrack-account</code></dt><dd>Stop tracking an account in your server.</dd></div>
             </dl>
@@ -172,6 +175,7 @@
             </dl>
           </section>
         </div>
+        <p id="command-search-status" role="status" hidden></p>
       </details>
     </section>
 
@@ -221,12 +225,7 @@
       <div class="wrap install-reasons-inner">
         <div>
           <h2 id="why-install-title">Why install RobloTracker?</h2>
-          <p>Keep up with public Roblox activity from Discord. Pick a profile, decide what to watch, and give your team one place to check for updates.</p>
-          <ul class="install-benefits">
-            <li>Get alerts for the changes you care about.</li>
-            <li>Choose who gets pinged and how often.</li>
-            <li>Find delivered alerts later with <code>/user-history</code>.</li>
-          </ul>
+          <p>Give your server one place to follow Roblox profiles. Start with one account, then choose the updates that are worth a ping.</p>
         </div>
         <a class="button" href="install/"><img src="assets/discord.svg" alt="" width="22" height="22">Install RobloTracker</a>
       </div>

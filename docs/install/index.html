@@ -11,8 +11,8 @@
   <link rel="canonical" href="https://roblotracker.github.io/install/">
   <link rel="icon" type="image/webp" href="../assets/rt-logo.webp">
   <script src="../assets/page-progress.js?v=1" async></script>
-  <link rel="stylesheet" href="../assets/site.css?v=rt-brand-refresh">
-  <script src="../assets/install.js?v=rt-brand-refresh" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=install-and-guide">
+  <script src="../assets/install.js?v=install-and-guide" defer></script>
 </head>
 <body class="install-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,41 +30,36 @@
       </div>
     </div>
   </header>
-  <main id="main">
-    <section class="install-masthead" aria-labelledby="install-title">
-      <div class="wrap install-intro">
-        <div class="install-summary">
-          <img class="install-logo" src="../assets/rt-logo.webp" alt="" width="76" height="76">
-          <h1 id="install-title">Add RobloTracker <span>to Discord.</span></h1>
-          <p>Follow public Roblox activity in a dedicated channel and choose which changes ping your team.</p>
-        </div>
-        <div class="install-panel">
-          <h2>Install in a server</h2>
-          <p id="install-permission">You’ll need <strong>Manage Server</strong> permission. Discord opens in a new tab so you can come back here after setup.</p>
-          <div id="install-verification" data-sitekey="0x4AAAAAAGV9I7JeA_C_TG-B" data-verifier="https://roblotracker-install-verifier.install-verifier.workers.dev/verify">
-            <div id="install-challenge"></div>
-            <p id="install-status" role="status"></p>
-            <button id="install-retry" class="button secondary install-action" type="button" hidden>Retry security check</button>
-            <a id="install-discord" class="button install-action" target="_blank" rel="noopener noreferrer" aria-describedby="install-permission" hidden>
-              <img src="../assets/discord.svg" alt="" width="22" height="22">Choose a server on Discord
-            </a>
-            <noscript>Enable JavaScript to complete the security check.</noscript>
-          </div>
-          <p class="install-return">Already installed? <a href="../dashboard/">Open dashboard</a></p>
-        </div>
+  <main id="main" class="wrap install-main">
+    <section aria-labelledby="install-title">
+      <header class="install-heading">
+        <img class="install-logo" src="../assets/rt-logo.webp" alt="" width="56" height="56">
+        <h1 id="install-title">Add RobloTracker</h1>
+      </header>
+      <p id="install-permission">You’ll need <strong>Manage Server</strong> in the server you want to add RobloTracker to.</p>
+      <div id="install-verification" data-sitekey="0x4AAAAAAGV9I7JeA_C_TG-B" data-verifier="https://roblotracker-install-verifier.install-verifier.workers.dev/verify">
+        <div id="install-challenge"></div>
+        <p id="install-status" role="status"></p>
+        <button id="install-retry" class="button secondary install-action" type="button" hidden>Retry security check</button>
+        <a id="install-discord" class="button install-action" target="_blank" rel="noopener noreferrer" aria-describedby="install-permission install-new-tab" hidden>
+          <img src="../assets/discord.svg" alt="" width="22" height="22">Choose a server on Discord
+        </a>
+        <p id="install-new-tab" hidden>Opens in a new tab.</p>
+        <noscript>Enable JavaScript to complete the security check.</noscript>
       </div>
+      <p class="install-return">Already installed? <a href="../dashboard/">Open dashboard</a></p>
     </section>
-    <section class="section wrap split install-guide" aria-labelledby="install-guide-title">
-      <div class="section-intro">
-        <h2 id="install-guide-title">After you add RT</h2>
-        <p>Set up your first tracker in Discord.</p>
-        <p><a href="../#setup">See the full setup guide</a></p>
-      </div>
+    <section class="install-guide" aria-labelledby="install-guide-title">
+      <h2 id="install-guide-title">Set up your first tracker</h2>
       <ol class="steps install-steps">
         <li><h3>Check permissions</h3><p>Run <code>/setup</code> to check that RT can create tracker channels.</p></li>
         <li><h3>Add a Roblox profile</h3><p>Use <code>/track-account</code> with a Roblox username or ID.</p></li>
         <li><h3>Choose who gets pinged</h3><p>Open <code>/alerts settings</code> to control which updates notify your team.</p></li>
       </ol>
+      <div class="install-help">
+        <a href="../#commands">Command guide</a>
+        <a href="https://discord.gg/475THD4ftT">Get setup help</a>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

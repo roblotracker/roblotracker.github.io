@@ -13,11 +13,43 @@
 
   const directory = document.querySelector(".command-directory");
   if (directory) {
+    const search = directory.querySelector("#command-search");
+    const status = directory.querySelector("#command-search-status");
+    const groups = [...directory.querySelectorAll(".command-groups > section")].map(group => ({
+      group,
+      entries: [...group.querySelectorAll(".commands > div")].map(entry => ({
+        entry,
+        text: entry.textContent.toLowerCase(),
+      })),
+    }));
+
+    const filter = () => {
+      const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let visible = 0;
+      for (const { group, entries } of groups) {
+        let matches = 0;
+        for (const { entry, text } of entries) {
+          entry.hidden = !words.every(word => text.includes(word));
+          if (!entry.hidden) matches += 1;
+        }
+        group.hidden = matches === 0;
+        visible += matches;
+      }
+      status.hidden = words.length === 0;
+      status.textContent = visible ? `${visible} matching ${visible === 1 ? "command" : "commands"}` : "No matching commands.";
+    };
+    search.closest(".command-search").hidden = false;
+    search.addEventListener("input", filter);
+
     const reveal = hash => {
       if (!hash.startsWith("#command-")) return;
       const target = document.getElementById(hash.slice(1));
       if (target && directory.contains(target)) {
         directory.open = true;
+        if (target.hidden) {
+          search.value = "";
+          filter();
+        }
         return target;
       }
     };
