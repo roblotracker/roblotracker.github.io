@@ -10,8 +10,8 @@
   <title>Tracker dashboard | RobloTracker</title>
   <link rel="icon" href="../assets/rt-logo.webp" type="image/webp">
   <link rel="stylesheet" href="../assets/site.css?v=button-feedback">
-  <link rel="stylesheet" href="../assets/dashboard.css?v=server-directory">
-  <script src="../assets/dashboard.js?v=server-directory" type="module"></script>
+  <link rel="stylesheet" href="../assets/dashboard.css?v=history-browser">
+  <script src="../assets/dashboard.js?v=history-browser" type="module"></script>
 </head>
 <body class="dashboard-page">
   <a class="skip" href="#content">Skip to dashboard</a>
@@ -159,7 +159,7 @@
       </nav>
       <section class="profile-activity" aria-labelledby="activity-title">
         <div class="activity-toolbar">
-          <h2 id="activity-title">Recent activity</h2>
+          <div><h2 id="activity-title">Recent activity</h2><p id="history-count" hidden></p></div>
           <div id="activity-controls" hidden>
             <label for="activity-type">Alert type</label>
             <select id="activity-type"><option value="">All alerts</option></select>
@@ -167,6 +167,7 @@
         </div>
         <ul id="activity-list" class="activity-list"></ul>
         <p id="activity-empty" hidden>No delivered alerts in this channel yet.</p>
+        <a id="open-alert-history" class="button small secondary">Browse alert history</a>
       </section>
       <section id="observations-panel" aria-labelledby="observations-title" hidden>
         <div class="activity-toolbar">
@@ -181,7 +182,12 @@
       </section>
       <nav id="tracker-pages" class="tracker-pages" aria-label="Tracker pages" hidden>
         <a id="previous-page" class="button small secondary" hidden>Previous</a>
-        <p id="page-count"></p>
+        <form id="page-jump">
+          <label for="page-number">Go to page</label>
+          <input id="page-number" type="number" min="1" step="1" inputmode="numeric" required>
+          <button type="submit" class="button small secondary">Go</button>
+          <span id="page-count"></span>
+        </form>
         <a id="next-page" class="button small secondary" hidden>Next</a>
       </nav>
     </section>

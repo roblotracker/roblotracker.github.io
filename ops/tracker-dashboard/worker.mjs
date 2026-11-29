@@ -286,7 +286,7 @@ export class DashboardSessions {
           view.job = randomHex(16);
           view.leaseUntil = now + 15_000;
           jobs.push({ job: view.job, guild: view.guild, member: session.member, channel: view.channel,
-            section: view.section, page: view.page, signal: view.signal,
+            section: view.section, page: view.page, signal: view.signal, anchor: view.anchor,
             guilds: session.guilds || null, discover: Boolean(session.discover) });
           if (jobs.length === 8) break queue;
         }
@@ -297,7 +297,7 @@ export class DashboardSessions {
       for (const session of [...this.sessions.values(), ...this.discordSessions.values()]) {
         if (session.expires <= now) continue;
         for (const view of session.views?.values() || []) {
-          if (!view.job || view.job !== input.job) continue;
+          if (!view.job || view.job !== input.job || view.leaseUntil <= now) continue;
           view.job = null;
           view.leaseUntil = 0;
           view.wanted = 0;
@@ -344,12 +344,15 @@ export class DashboardSessions {
     const section = channel ? input.section ?? "overview" : "overview";
     const page = channel ? input.page ?? 1 : 1;
     const signal = channel && section === "observations" ? input.signal ?? "" : "";
+    const anchor = channel && section === "history" ? input.anchor ?? "" : "";
     if (!trackerSections.has(section) || !Number.isInteger(page) || page < 1 || page > maxTrackerPage ||
-        typeof signal !== "string" || !/^[a-z_]{0,32}$/.test(signal)) {
+        typeof signal !== "string" || !/^[a-z_]{0,32}$/.test(signal) ||
+        typeof anchor !== "string" || !/^(?:[1-9][0-9]{0,18})?$/.test(anchor) ||
+        (anchor && BigInt(anchor) > 9223372036854775807n)) {
       return reply({ error: "invalid_tracker_page" }, 400);
     }
-    const viewKey = `${guild || ""}:${channel || ""}:${section}:${page}:${signal}`;
-    const view = session.views.get(viewKey) || { guild, channel, section, page, signal };
+    const viewKey = `${guild || ""}:${channel || ""}:${section}:${page}:${signal}:${anchor}`;
+    const view = session.views.get(viewKey) || { guild, channel, section, page, signal, anchor };
     session.views.delete(viewKey);
     session.views.set(viewKey, view);
     if (session.views.size > 8) session.views.delete(session.views.keys().next().value);

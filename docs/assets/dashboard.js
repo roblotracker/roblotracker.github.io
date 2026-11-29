@@ -73,16 +73,18 @@ function currentRoute() {
   const section = params.get("section");
   const rawPage = params.get("page") || "";
   const signal = params.get("signal") || "";
+  const anchor = params.get("through") || "";
   return {
     channel: snowflake.test(channel) ? channel : null,
     guild: snowflake.test(guild) ? guild : null,
     section: trackerSections.has(section) ? section : "overview",
     page: /^[1-9]\d{0,4}$/.test(rawPage) && Number(rawPage) <= 10000 ? Number(rawPage) : 1,
     signal: /^[a-z_]{0,32}$/.test(signal) ? signal : "",
+    anchor: /^[1-9][0-9]{0,18}$/.test(anchor) && BigInt(anchor) <= 9223372036854775807n ? anchor : "",
   };
 }
 
-function serverRoute(guild, channel = null, section = "overview", page = 1, signal = "") {
+function serverRoute(guild, channel = null, section = "overview", page = 1, signal = "", anchor = "") {
   if (!guild && !channel) return "#";
   const params = new URLSearchParams();
   if (guild) params.set("server", guild);
@@ -90,6 +92,7 @@ function serverRoute(guild, channel = null, section = "overview", page = 1, sign
   if (section !== "overview") params.set("section", section);
   if (page > 1) params.set("page", String(page));
   if (signal) params.set("signal", signal);
+  if (anchor) params.set("through", anchor);
   return `#${params}`;
 }
 
@@ -301,11 +304,12 @@ function activityLabel(kind) {
 
 function activityRow(event) {
   const item = document.createElement("li");
-  const link = document.createElement("a");
+  const link = document.createElement(event.link ? "a" : "div");
+  link.className = "activity-row";
   const description = document.createElement("span");
   const title = document.createElement("strong");
   const date = document.createElement("time");
-  link.href = event.link;
+  if (event.link) link.href = event.link;
   title.textContent = activityLabel(event.kind);
   if (!Number.isNaN(Date.parse(event.when))) date.dateTime = event.when;
   date.textContent = timeText(event.when);
@@ -313,7 +317,7 @@ function activityRow(event) {
   const destination = document.createElement("span");
   destination.className = "activity-destination";
   destination.setAttribute("aria-hidden", "true");
-  destination.textContent = "View in Discord";
+  destination.textContent = event.link ? "View in Discord" : "Saved record";
   link.append(description, destination);
   item.append(link);
   if (event.before || event.after) {
@@ -341,7 +345,7 @@ function renderActivity() {
   byId("activity-empty").textContent = activity.length ? "No alerts of this type." : "No delivered alerts in this channel yet.";
 }
 
-function renderDetail(tracker, guild, channel) {
+function renderDetail(tracker, guild, channel, section) {
   byId("account-name").textContent = tracker.name || tracker.username;
   byId("account-handle").textContent = `@${tracker.username}`;
   const state = byId("account-state");
@@ -364,8 +368,10 @@ function renderDetail(tracker, guild, channel) {
   activityChannel = channel;
   const channelPrefix = channelLink.hidden ? "" : channelLink.href + "/";
   activity = (tracker.activity || []).filter(event =>
-    typeof event?.kind === "string" && /^https:\/\/discord\.com\/channels\/\d+\/\d+\/\d+$/.test(event.link || "") &&
-    event.link.startsWith(channelPrefix))
+    typeof event?.kind === "string" && (
+      (event.link === null && section === "history") ||
+      (/^https:\/\/discord\.com\/channels\/\d+\/\d+\/\d+$/.test(event.link || "") && event.link.startsWith(channelPrefix))
+    ))
     .sort((left, right) => (Date.parse(right.when) || 0) - (Date.parse(left.when) || 0));
   const kinds = [...new Set(activity.map(event => event.kind))].sort((a, b) => activityLabel(a).localeCompare(activityLabel(b)));
   activityType.replaceChildren(new Option("All alerts", ""), ...kinds.map(kind => new Option(activityLabel(kind), kind)));
@@ -390,6 +396,11 @@ function renderTrackerPage(route, data) {
   byId("observations-panel").hidden = !observations;
   document.querySelector(".profile-activity").hidden = observations;
   byId("activity-title").textContent = history ? "Alert history" : "Recent activity";
+  byId("history-count").hidden = !history || !meta;
+  byId("history-count").textContent = history && meta ? `${meta.total.toLocaleString()} saved ${meta.total === 1 ? "alert" : "alerts"}` : "";
+  const historyLink = byId("open-alert-history");
+  historyLink.hidden = history || observations;
+  historyLink.href = serverRoute(guild, route.channel, "history");
   if (history) {
     byId("activity-controls").hidden = true;
     activityType.value = "";
@@ -421,7 +432,12 @@ function renderTrackerPage(route, data) {
   const pages = meta && Number.isInteger(meta.total) && Number.isInteger(meta.size) && meta.size > 0
     ? Math.max(1, Math.min(10000, Math.ceil(meta.total / meta.size))) : 1;
   byId("tracker-pages").hidden = !meta || (pages <= 1 && page === 1);
-  byId("page-count").textContent = page > pages ? "Page unavailable" : `Page ${page} of ${pages}`;
+  const anchor = history && /^[1-9][0-9]{0,18}$/.test(meta?.anchor || "") ? meta.anchor : "";
+  const input = byId("page-number");
+  input.max = String(pages);
+  if (document.activeElement !== input) input.value = String(Math.min(page, pages));
+  byId("page-count").textContent = page > pages ? "Page unavailable" : `of ${pages}`;
+  byId("page-jump").dataset.anchor = anchor;
   for (const [id, target, hidden] of [
     ["previous-page", Math.min(pages, page - 1), page <= 1],
     ["next-page", page + 1, page >= pages],
@@ -429,7 +445,7 @@ function renderTrackerPage(route, data) {
     const link = byId(id);
     link.hidden = hidden;
     if (hidden) link.removeAttribute("href");
-    else link.href = serverRoute(guild, route.channel, section, target, signal);
+    else link.href = serverRoute(guild, route.channel, section, target, signal, anchor);
   }
 }
 
@@ -516,7 +532,7 @@ async function refresh() {
       lastReadyData = pageData;
       if (result.data.tracker) {
         showPanel("detail");
-        renderDetail(result.data.tracker, result.data.server?.id, route.channel);
+        renderDetail(result.data.tracker, result.data.server?.id, route.channel, route.section);
         renderTrackerPage(route, result.data);
         renderViewer(result.viewer, "detail", result.data.server?.id, "Tracker profile");
       } else if (Array.isArray(result.data.servers)) {
@@ -653,6 +669,13 @@ for (const id of ["account-image", "viewer-avatar"]) {
   byId(id).addEventListener("error", event => { event.currentTarget.hidden = true; });
 }
 activityType.addEventListener("change", renderActivity);
+byId("page-jump").addEventListener("submit", event => {
+  event.preventDefault();
+  const route = currentRoute();
+  const page = byId("page-number").valueAsNumber;
+  const anchor = event.currentTarget.dataset.anchor;
+  location.hash = serverRoute(route.guild, route.channel, route.section, page, route.signal, anchor);
+});
 signalSelect.addEventListener("change", () => {
   const route = currentRoute();
   location.hash = serverRoute(route.guild, route.channel, "observations", 1, signalSelect.value);
