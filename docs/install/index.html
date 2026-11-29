@@ -11,8 +11,8 @@
   <link rel="canonical" href="https://roblotracker.github.io/install/">
   <link rel="icon" type="image/webp" href="../assets/rt-logo.webp">
   <script src="../assets/page-progress.js?v=1" async></script>
-  <link rel="stylesheet" href="../assets/site.css?v=dashboard-handoff">
-  <script src="../assets/install.js?v=dashboard-handoff" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=rt-brand-refresh">
+  <script src="../assets/install.js?v=rt-brand-refresh" defer></script>
 </head>
 <body class="install-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -33,20 +33,25 @@
   <main id="main">
     <section class="install-masthead" aria-labelledby="install-title">
       <div class="wrap install-intro">
-        <img class="install-logo" src="../assets/rt-logo.webp" alt="" width="76" height="76">
-        <h1 id="install-title">Add RobloTracker<br class="install-title-break"> to Discord</h1>
-        <p>Send public Roblox activity and profile updates to a channel in your Discord server.</p>
-        <div id="install-verification" data-sitekey="0x4AAAAAAGV9I7JeA_C_TG-B" data-verifier="https://roblotracker-install-verifier.install-verifier.workers.dev/verify">
-          <div id="install-challenge"></div>
-          <p id="install-status" role="status"></p>
-          <button id="install-retry" class="button secondary install-action" type="button" hidden>Retry security check</button>
-          <a id="install-discord" class="button install-action" target="_blank" rel="noopener noreferrer" aria-describedby="install-permission" hidden>
-            <img src="../assets/discord.svg" alt="" width="22" height="22">Choose a server on Discord
-          </a>
-          <noscript>Enable JavaScript to complete the security check.</noscript>
+        <div class="install-summary">
+          <img class="install-logo" src="../assets/rt-logo.webp" alt="" width="76" height="76">
+          <h1 id="install-title">Add RobloTracker <span>to Discord.</span></h1>
+          <p>Follow public Roblox activity in a dedicated channel and choose which changes ping your team.</p>
         </div>
-        <p id="install-permission" class="install-permission">Discord opens in a new tab. You’ll need Manage Server to add RT.</p>
-        <a class="install-dashboard-link" href="../dashboard/">Open dashboard</a>
+        <div class="install-panel">
+          <h2>Install in a server</h2>
+          <p id="install-permission">You’ll need <strong>Manage Server</strong> permission. Discord opens in a new tab so you can come back here after setup.</p>
+          <div id="install-verification" data-sitekey="0x4AAAAAAGV9I7JeA_C_TG-B" data-verifier="https://roblotracker-install-verifier.install-verifier.workers.dev/verify">
+            <div id="install-challenge"></div>
+            <p id="install-status" role="status"></p>
+            <button id="install-retry" class="button secondary install-action" type="button" hidden>Retry security check</button>
+            <a id="install-discord" class="button install-action" target="_blank" rel="noopener noreferrer" aria-describedby="install-permission" hidden>
+              <img src="../assets/discord.svg" alt="" width="22" height="22">Choose a server on Discord
+            </a>
+            <noscript>Enable JavaScript to complete the security check.</noscript>
+          </div>
+          <p class="install-return">Already installed? <a href="../dashboard/">Open dashboard</a></p>
+        </div>
       </div>
     </section>
     <section class="section wrap split install-guide" aria-labelledby="install-guide-title">

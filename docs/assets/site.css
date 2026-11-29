@@ -65,7 +65,7 @@ section[id] { scroll-margin-top: 1.5rem; }
   }
 }
 .site-header + main { padding-top: var(--nav-offset); }
-.landing-page main { padding-top: 0; }
+:is(.landing-page, .install-page) .site-header + main { padding-top: 0; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: white; text-decoration: none; letter-spacing: -.025em; font-weight: 740; }
 .brand img { width: 34px; height: 34px; border-radius: 8px; }
 .nav { display: flex; align-items: center; gap: clamp(.15rem, 1.05vw, .65rem); margin-left: auto; }
@@ -108,6 +108,15 @@ section[id] { scroll-margin-top: 1.5rem; }
 .button.small { min-height: 38px; padding: .45rem .75rem; font-size: .92rem; }
 .button.small img { width: 1rem; height: 1rem; }
 
+:is(.landing-page, .install-page) {
+  --brand-panel: #171b29;
+  --brand-border: #343e58;
+  --brand-backdrop:
+    linear-gradient(180deg, #11162e66, #101421 100%),
+    radial-gradient(ellipse at 50% 20%, #161e3ce8 15%, #162967a8 65%, #192c7666),
+    url("rt-wallpaper.webp") center / cover;
+}
+
 .hero {
   position: relative;
   isolation: isolate;
@@ -117,18 +126,15 @@ section[id] { scroll-margin-top: 1.5rem; }
   min-height: 100svh;
   text-align: center;
   overflow: hidden;
-  background: #141d38;
-  border-bottom: 1px solid #303c61;
+  background: #101421;
+  border-bottom: 1px solid var(--brand-border);
 }
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(180deg, #0d152b2b 0%, #111a3438 53%, #141d38 100%),
-    radial-gradient(ellipse at center, #141c3cfa 20%, #152149c9 51%, #15224e78 100%),
-    url("rt-wallpaper.webp") center / cover;
+  background: var(--brand-backdrop);
 }
 .hero-inner {
   align-self: center;
@@ -394,15 +400,17 @@ section[id] { scroll-margin-top: 1.5rem; }
 .feature-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: .8rem;
 }
 .feature-row {
   display: grid;
   grid-template-rows: auto 1fr auto;
   justify-items: start;
   gap: .65rem;
-  padding-block: 1.4rem 1rem;
-  border-top: 1px solid var(--line);
+  padding: clamp(1.1rem, 2.5vw, 1.65rem);
+  border: 1px solid var(--brand-border);
+  border-radius: .75rem;
+  background: var(--brand-panel);
 }
 .feature-row h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); text-wrap: balance; }
 .feature-row p { max-width: 37ch; text-wrap: pretty; }
@@ -432,7 +440,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 @media (max-width: 600px) {
   .features-header { flex-direction: column; align-items: flex-start; gap: .4rem; }
   .feature-list { grid-template-columns: minmax(0, 1fr); }
-  .feature-row { padding-block: 1.15rem .75rem; }
+  .feature-row { gap: .45rem; }
 }
 
 /* The banner's shortcut lands beneath the island without the extra section gap. */
@@ -445,8 +453,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 
 .brand-name { transition: color .18s ease; }
 .brand:hover .brand-name, .brand:focus-visible .brand-name { color: #a3c4ff; }
-.hero .explore-button { background: #1d2b4e; border-color: #566b9d; }
-.hero .explore-button:hover { background: #324986; border-color: #a7bdff; }
+.hero .explore-button { background: #151d32; border-color: #465572; }
+.hero .explore-button:hover { background: #222e4b; border-color: #829bce; }
 .hero-scroll {
   transition: opacity .24s ease, translate .24s ease, visibility 0s, background-color .16s, border-color .16s;
 }
@@ -459,8 +467,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 
 .stats-strip {
-  background: #131928;
-  border-bottom: 1px solid #2a3550;
+  background: #121622;
+  border-bottom: 1px solid var(--brand-border);
 }
 .stats-inner {
   padding-block: clamp(1.55rem, 4vw, 2.5rem);
@@ -517,49 +525,61 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 
 .install-masthead {
-  display: grid;
-  align-items: center;
-  min-height: min(65svh, 38rem);
-  background:
-    linear-gradient(105deg, #172343f0, #152039f7 56%, #111827e8),
-    url("rt-wallpaper.webp") center / cover;
-  border-bottom: 1px solid #303d60;
-  text-align: center;
+  padding-top: var(--nav-offset);
+  background: var(--brand-backdrop);
+  border-bottom: 1px solid var(--brand-border);
 }
-.install-intro { padding-block: clamp(2.75rem, 8vw, 5rem); }
-.install-logo { margin: 0 auto 1.3rem; border: 1px solid #8ca3ff90; border-radius: 17px; }
-.install-intro .button, .hero .actions > .button:first-child { box-shadow: 0 6px 23px #09134167; }
+.install-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(21rem, .9fr);
+  align-items: center;
+  gap: clamp(1.65rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+.install-logo { margin-bottom: 1.15rem; border: 1px solid #8ca3ff90; border-radius: 17px; }
+.hero .actions > .button:first-child { box-shadow: 0 6px 23px #09134167; }
 .install-intro h1 {
-  max-width: 16ch;
-  margin-inline: auto;
-  font-size: clamp(2.3rem, 5.3vw, 4.4rem);
+  font-size: clamp(2.25rem, 5.25vw, 4rem);
   line-height: 1.04;
   letter-spacing: -.052em;
   text-wrap: balance;
 }
-.install-intro p { max-width: 27rem; margin: 1.05rem auto 0; text-wrap: pretty; }
-.install-action { margin-top: 1.35rem; }
-.install-page .install-action[hidden] { display: none; }
-.install-dashboard-link { display: inline-block; margin-top: .85rem; font-weight: 650; }
-.install-page .install-intro { padding-block: clamp(3rem, 7vw, 5.6rem); }
-.install-title-break { display: none; }
-.install-page .install-intro .install-permission {
-  margin-top: .8rem;
-  color: #cbd7ed;
-  font-size: .88rem;
+.install-intro h1 span { display: block; color: #a5baff; }
+.install-summary p { max-width: 27rem; margin-top: 1rem; text-wrap: pretty; }
+.install-panel {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--brand-border);
+  border-inline-start: 3px solid #5175ff;
+  border-radius: .85rem;
+  background: var(--brand-panel);
+  box-shadow: 0 14px 42px #070a1559;
 }
-#install-verification { margin-top: 1.4rem; }
-#install-challenge { width: min(100%, 304px); margin-inline: auto; }
+.install-panel h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); }
+.install-panel p { margin-top: .65rem; text-wrap: pretty; }
+.install-panel strong { color: var(--ink); }
+.install-action { width: 100%; }
+.install-page .install-action[hidden] { display: none; }
+.install-panel .install-return {
+  margin-top: 1rem;
+  padding-top: .95rem;
+  border-top: 1px solid var(--brand-border);
+}
+.install-return a, .install-guide .section-intro a { font-weight: 650; }
+#install-verification { display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; margin-top: 1rem; }
+#install-challenge { width: min(100%, 304px); }
+#install-challenge:empty { display: none; }
 #install-status { font-size: .9rem; }
 #install-status:empty { display: none; }
-.install-action:disabled {
-  opacity: .65;
-  cursor: wait;
+.install-action:disabled { opacity: .65; cursor: wait; }
+.install-steps {
+  padding: 1.2rem 1.2rem 1.2rem 2.55rem;
+  border: 1px solid var(--brand-border);
+  border-radius: .75rem;
+  background: var(--brand-panel);
 }
-.install-guide .section-intro a { font-weight: 650; }
-.install-steps { margin: 0; }
-@media (min-width: 601px) {
-  .install-title-break { display: initial; }
+@media (max-width: 740px) {
+  .install-intro { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+  .install-logo { width: 60px; margin-bottom: .9rem; }
 }
 
 

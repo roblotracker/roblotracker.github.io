@@ -26,7 +26,7 @@
         sitekey: install.dataset.sitekey,
         action: "rt_install",
         theme: "dark",
-        size: "flexible",
+        size: install.clientWidth < 300 ? "compact" : "flexible",
         appearance: "always",
         callback: verify,
         "expired-callback": () => {
