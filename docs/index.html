@@ -10,7 +10,7 @@
   <title>RobloTracker | Roblox alerts for Discord</title>
   <link rel="icon" type="image/webp" href="assets/rt-logo.webp">
   <script src="assets/page-progress.js?v=1" async></script>
-  <link rel="stylesheet" href="assets/site.css?v=server-memberships">
+  <link rel="stylesheet" href="assets/site.css?v=dashboard-action">
   <script src="assets/site.js?v=command-directory" defer></script>
 </head>
 <body class="landing-page">
@@ -39,7 +39,12 @@
         <p>Get activity and profile updates in a dedicated Discord channel. Decide which changes ping your team.</p>
         <div class="actions">
           <a class="button" href="install/" aria-label="Install RobloTracker"><img src="assets/discord.svg" alt="" width="22" height="22">Add</a>
-          <a class="button secondary dashboard-shortcut" href="dashboard/"><img src="assets/dashboard-mark.png?v=grid" alt="" width="26" height="26">Open dashboard</a>
+          <a class="button dashboard-shortcut" href="dashboard/">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <use href="assets/dashboard-icons.svg#radar"></use>
+            </svg>
+            Dashboard
+          </a>
           <a class="button secondary explore-button" href="#features">Explore features</a>
         </div>
       </div>

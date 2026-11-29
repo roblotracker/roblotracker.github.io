@@ -157,14 +157,24 @@ section[id] { scroll-margin-top: 1.5rem; }
 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.65rem; }
 .hero .button { min-width: 120px; }
 .hero .dashboard-shortcut {
-  min-width: 0;
-  gap: .6rem;
-  background: #182849;
-  border-color: #7898d5;
-  color: #edf4ff;
+  background: #24366a;
+  border-color: #425caa;
+  color: #f0f4ff;
+  white-space: nowrap;
 }
-.hero .dashboard-shortcut:hover { background: #263a64; border-color: #acc4f8; }
-.hero .dashboard-shortcut img { width: 1.65rem; height: 1.65rem; filter: invert(1); }
+.hero .dashboard-shortcut:hover {
+  background: #2d4687;
+  border-color: #718be0;
+}
+.dashboard-shortcut svg {
+  flex: none;
+  color: #cad7ff;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .hero-scroll {
   display: grid;
   place-items: center;
@@ -326,8 +336,6 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 @media (max-width: 360px) {
   .hero .actions .button { padding-inline: .5rem; font-size: .88rem; }
-  .hero .actions .dashboard-shortcut { gap: .25rem; font-size: .84rem; }
-  .hero .dashboard-shortcut img { width: 1.4rem; height: 1.4rem; }
 }
 @media (max-width: 670px) {
   .landing-page { --nav-offset: 7.4rem; }
