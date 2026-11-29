@@ -534,48 +534,63 @@ section[id] { scroll-margin-top: 1.5rem; }
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  background: radial-gradient(ellipse 28rem 26rem at 50% 15rem, #1b2748 0%, #0e1119 100%);
 }
 .install-page .install-top { display: flex; padding: .55rem .7rem .55rem .85rem; }
 .install-page .site-header + .install-main {
   flex: 1;
-  max-width: 29rem;
-  padding-block: calc(var(--nav-offset) + clamp(1.5rem, 6vw, 3.9rem)) clamp(2rem, 6vw, 4rem);
+  max-width: 52rem;
+  padding-block: calc(var(--nav-offset) + clamp(1.15rem, 3vw, 2.5rem)) clamp(2.5rem, 6vw, 4rem);
 }
-.install-card {
-  padding: clamp(1.2rem, 4vw, 2rem);
-  border: 1px solid var(--brand-border);
+.install-banner {
+  height: clamp(7rem, 19vw, 12.5rem);
   border-radius: .95rem;
-  background: #161b28;
-  text-align: center;
+  background: linear-gradient(115deg, #04125a44, #10255716), #1042f5 url("rt-wallpaper.webp") center / cover;
 }
-.install-logo { margin: 0 auto .95rem; border-radius: .85rem; }
+.install-heading {
+  position: relative;
+  display: flex;
+  align-items: end;
+  gap: clamp(.75rem, 2vw, 1.1rem);
+  margin-top: -1.3rem;
+  padding-inline: .8rem;
+}
+.install-logo {
+  flex: none;
+  width: clamp(4.6rem, 13vw, 5.5rem);
+  border: 4px solid var(--bg);
+  border-radius: 1.15rem;
+}
 .hero .actions > .button:first-child { box-shadow: 0 6px 23px #09134167; }
-.install-heading h1 { font-size: clamp(1.8rem, 5vw, 2.25rem); }
-#install-permission { max-width: 30ch; margin: .65rem auto 0; text-wrap: pretty; }
+.install-heading h1 { font-size: clamp(1.65rem, 4.5vw, 2.55rem); }
+.install-heading p { font-size: .91rem; }
+#install-permission { margin-top: 1.35rem; text-wrap: pretty; }
 #install-permission strong { color: var(--ink); }
-.install-action { width: 100%; }
 .install-page .install-action[hidden] { display: none; }
-.install-return { margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--brand-border); font-size: .93rem; }
-.install-return a, .install-help a { font-weight: 650; }
-#install-verification { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin-top: 1.1rem; }
-#install-challenge { width: min(100%, 304px); justify-self: center; }
+#install-verification { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: .5rem; margin-top: .8rem; }
+#install-challenge { width: min(100%, 304px); }
 #install-challenge:empty { display: none; }
 #install-status, #install-new-tab { font-size: .88rem; }
 #install-status:empty { display: none; }
 .install-action:disabled { opacity: .65; cursor: wait; }
 .install-guide {
-  margin-top: .8rem;
-  border: 1px solid var(--brand-border);
-  border-radius: .7rem;
-  background: #131824;
+  margin-top: clamp(1.75rem, 5vw, 2.4rem);
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--brand-border);
 }
-.install-guide summary { min-height: 44px; padding: .75rem 1rem; font-weight: 650; cursor: pointer; }
-.install-guide summary::marker { color: var(--link); }
-.install-guide summary:hover { color: var(--link); }
-.install-steps { margin: .4rem 1rem 0; padding-inline-start: 1.25rem; }
-.install-steps li { padding-left: .25rem; }
-.install-help { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 1rem; }
+.install-guide-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
+.install-guide-header h2 { font-size: clamp(1.35rem, 4vw, 1.7rem); }
+.install-guide-header a { font-size: .94rem; font-weight: 650; }
+.install-steps { margin-top: 1rem; }
+@media (min-width: 671px) {
+  .install-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem 2.25rem; }
+  .install-steps li { padding: 0; }
+  .install-steps li + li { padding-top: 0; border-top: 0; }
+}
+@media (max-width: 480px) {
+  .install-heading { padding-inline: .25rem; margin-top: -.7rem; }
+  .install-heading p { font-size: .85rem; }
+  .install-action { width: 100%; }
+}
 
 
 @media (prefers-reduced-motion: no-preference) {
