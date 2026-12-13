@@ -1,15 +1,15 @@
 :root {
   color-scheme: dark;
-  --bg: #0e1119;
-  --surface: #141924;
+  --bg: #0a0c1b;
+  --surface: #11152a;
   --ink: #f7f8ff;
-  --muted: #b5bdd1;
-  --line: #303546;
-  --blue: #345bff;
-  --link: #a9bdff;
-  --width: 1080px;
+  --muted: #bcc5dd;
+  --line: #303954;
+  --blue: #3155ef;
+  --link: #b4c3ff;
+  --width: 1160px;
   --nav-offset: 6rem;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  font-family: Geist, "Segoe UI", system-ui, sans-serif;
   line-height: 1.65;
 }
 
@@ -113,9 +113,9 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 .landing-page {
   --brand-backdrop:
-    linear-gradient(180deg, #11162e66, #101421 100%),
-    radial-gradient(ellipse at 50% 20%, #161e3ce8 15%, #162967a8 65%, #192c7666),
-    url("rt-wallpaper.webp") center / cover;
+    linear-gradient(0deg, var(--bg), transparent 26%),
+    linear-gradient(100deg, #070a25d9, #090d3460 62%, #10144326),
+    url("rt-navy-wallpaper.webp") center / cover;
 }
 
 .hero {
@@ -140,13 +140,6 @@ section[id] { scroll-margin-top: 1.5rem; }
 .hero-inner {
   align-self: center;
   padding-block: calc(var(--nav-offset) + 1rem) 2.4rem;
-}
-.hero-logo {
-  width: clamp(76px, 9vw, 96px);
-  margin: 0 auto 1.3rem;
-  border-radius: 22%;
-  border: 1px solid #8295ff9e;
-  box-shadow: 0 10px 32px #07102270;
 }
 .hero h1 {
   font-size: clamp(2.65rem, 6.2vw, 5.05rem);
@@ -365,7 +358,7 @@ section[id] { scroll-margin-top: 1.5rem; }
   .landing-page .nav > a:not(.button) { display: inline-flex; align-items: center; }
   .landing-page .hero-inner { padding-block: calc(var(--nav-offset) + 1.35rem) 1.45rem; }
   .landing-page .hero #hero-title { font-size: clamp(2.25rem, 8.1vw, 3.15rem); }
-  .landing-page .hero-inner > p { max-width: 32ch; line-height: 1.55; }
+  .landing-page .hero-copy > p { max-width: 32ch; line-height: 1.55; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -387,7 +380,6 @@ section[id] { scroll-margin-top: 1.5rem; }
   .button:not(:disabled):hover:active { transform: scale(.97); }
 }
 
-.landing-page .hero-logo { width: clamp(68px, 7vw, 88px); margin-bottom: 1.05rem; }
 .landing-page .hero h1 { font-size: clamp(2.35rem, 5.6vw, 4.65rem); text-wrap: balance; }
 .landing-page .hero p { max-width: 31rem; margin-top: 1.15rem; text-wrap: pretty; }
 .landing-page .actions { margin-top: 1.5rem; }
@@ -532,8 +524,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 
 .install-masthead {
   background:
-    linear-gradient(105deg, #172343f0, #152039f7 56%, #111827e8),
-    url("rt-wallpaper.webp") center / cover;
+    radial-gradient(ellipse at 50% 35%, #0b1035e8 18%, #090e2b9c 75%),
+    url("rt-navy-wallpaper.webp") center / cover;
   border-bottom: 1px solid var(--brand-border);
   text-align: center;
 }
@@ -624,4 +616,73 @@ section[id] { scroll-margin-top: 1.5rem; }
 .install-reasons .button { justify-self: start; }
 @media (max-width: 670px) {
   .install-reasons-inner { grid-template-columns: 1fr; }
+}
+
+
+/* The wallpaper is shared across the public site. */
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5.5rem);
+  text-align: left;
+}
+.landing-page .hero h1 { font-size: clamp(2.8rem, 5.05vw, 4.65rem); }
+.landing-page .hero p { margin-inline: 0; }
+.landing-page .hero .actions { justify-content: flex-start; }
+.hero-art {
+  width: min(100%, 24rem);
+  justify-self: center;
+}
+.hero-logo {
+  width: 100%;
+  border: 1px solid #7b90ff52;
+  border-radius: 23%;
+  box-shadow: 0 1.5rem 5rem #05051b85;
+}
+.brand img { border: 1px solid #899bfe55; }
+.stats-strip { background: #10152c; }
+.stats-counts dd { color: #f1f4ff; }
+.stats-counts dt { color: #bdc8e6; }
+.feature-row {
+  padding-inline: clamp(.65rem, 2.5vw, 1.4rem);
+  padding-block: 1.2rem;
+}
+.feature-row:nth-child(odd) { background: #131932; }
+.feature-row:target { box-shadow: inset 3px 0 var(--link); }
+.insights-section { background: linear-gradient(110deg, #141b39, #101428 73%); }
+.command-directory, .install-panel {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #0f142a;
+}
+.install-panel {
+  width: min(100%, 28rem);
+  margin: 1.65rem auto 0;
+  padding: clamp(.8rem, 3vw, 1.35rem);
+  background: #0b1028eb;
+}
+.install-panel #install-permission { margin: 0; }
+.install-panel #install-verification { margin-top: .8rem; }
+.install-panel .install-links { border-top: 1px solid var(--line); padding-top: .9rem; }
+.legal-page .legal-hero {
+  background: linear-gradient(95deg, #0c102de8 22%, #10183cab), url("rt-navy-wallpaper.webp") center / cover;
+}
+.policy-layout .toc {
+  padding: 1rem;
+  background: #11162e;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+}
+.policy section:target { border-bottom-color: var(--link); }
+
+@media (max-width: 800px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+    text-align: center;
+  }
+  .hero-art { width: clamp(5.4rem, 19vw, 8rem); grid-row: 1; }
+  .landing-page .hero p { margin-inline: auto; }
+  .landing-page .hero .actions { justify-content: center; }
 }

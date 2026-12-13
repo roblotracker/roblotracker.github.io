@@ -147,7 +147,7 @@
       if (!/^https:\/\/cdn\.discordapp\.com\/(?:avatars|guilds|embed\/avatars)\//.test(profile.avatar)) return;
       const entry = developerTemplate.content.cloneNode(true);
       const avatar = entry.querySelector("img");
-      avatar.addEventListener("error", () => { avatar.src = "assets/rt-logo.webp"; }, { once: true });
+      avatar.addEventListener("error", () => { avatar.src = "assets/rt-navy-logo.webp"; }, { once: true });
       avatar.src = profile.avatar;
       entry.querySelector("h3").textContent = profile.username;
       entry.querySelector("p").textContent = developerBios.get(profile.username) ?? "RobloTracker developer.";

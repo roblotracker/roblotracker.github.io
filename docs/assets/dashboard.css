@@ -1,8 +1,8 @@
 .dashboard-page {
-  --desk-bg: #0e111b;
-  --desk-surface: #151b2a;
-  --desk-line: #2a3550;
-  --desk-muted: #acb9d4;
+  --desk-bg: #0a0c1b;
+  --desk-surface: #131830;
+  --desk-line: #2f3958;
+  --desk-muted: #bdc7e2;
   --desk-accent: #adc0ff;
   --desk-header: 4rem;
   background: var(--desk-bg);
@@ -25,7 +25,7 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #111623;
+  background: #0f142b;
   border-bottom: 1px solid var(--desk-line);
 }
 .dashboard-top {
@@ -176,7 +176,11 @@
 .dashboard[data-panel="access"] .workspace-rail { display: none; }
 .dashboard[data-panel="access"] .workspace-content { padding: clamp(2.1rem, 8vw, 6rem) 0 4rem; width: min(37rem, calc(100% - 2rem)); margin-inline: auto; }
 .dashboard[data-panel="access"] .workspace-bar:has(#dashboard-status:empty) { display: none; }
-#access { padding: clamp(1.35rem, 5vw, 3.1rem); }
+#access {
+  padding: clamp(1.35rem, 5vw, 3.1rem);
+  background: linear-gradient(100deg, #101632fa 42%, #101632aa), url("rt-navy-wallpaper.webp") right center / cover;
+}
+.access-logo { width: 3.5rem; margin-bottom: 1rem; border: 1px solid var(--desk-line); border-radius: .8rem; }
 .access-content > p { margin-top: .65rem; max-width: 38ch; }
 .access-content .button { min-height: 2.6rem; }
 .access-content > .button { margin-top: 1.15rem; }
@@ -217,7 +221,7 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-.server-list a:hover { background: #1b2439; border-color: #5c73b8; }
+.server-list a:is(:hover, :focus-visible) { background: #1b2549; border-color: #758df1; }
 .server-icon { width: 4rem; height: 4rem; border-radius: .85rem; object-fit: cover; background: #242e4e; }
 .server-icon-default { padding: .95rem; object-fit: contain; background: #28375e; }
 .server-name { line-height: 1.35; font-size: 1.05rem; font-weight: 675; }
