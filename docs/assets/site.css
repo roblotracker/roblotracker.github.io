@@ -113,8 +113,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 .landing-page {
   --brand-backdrop:
-    linear-gradient(0deg, var(--bg), transparent 26%),
-    linear-gradient(100deg, #070a25d9, #090d3460 62%, #10144326),
+    linear-gradient(0deg, var(--bg), transparent 28%),
+    radial-gradient(ellipse at 50% 45%, #070b31ee 12%, #080c39b8 59%, #0a103b52),
     url("rt-navy-wallpaper.webp") center / cover;
 }
 
@@ -619,26 +619,19 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 
 
-/* The wallpaper is shared across the public site. */
-.hero-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.5rem, 5vw, 5.5rem);
-  text-align: left;
+/* Keep the homepage introduction centered over the RT wallpaper. */
+.landing-page .hero {
+  min-height: clamp(36rem, 86vh, 52rem);
+  min-height: clamp(36rem, 86svh, 52rem);
 }
-.landing-page .hero h1 { font-size: clamp(2.8rem, 5.05vw, 4.65rem); }
-.landing-page .hero p { margin-inline: 0; }
-.landing-page .hero .actions { justify-content: flex-start; }
-.hero-art {
-  width: min(100%, 24rem);
-  justify-self: center;
-}
+.landing-page .hero-inner { max-width: 48rem; }
+.landing-page .hero h1 { font-size: clamp(2.8rem, 6.5vw, 5.4rem); }
 .hero-logo {
-  width: 100%;
+  width: clamp(4.25rem, 8vw, 6rem);
+  margin: 0 auto 1.35rem;
   border: 1px solid #7b90ff52;
   border-radius: 23%;
-  box-shadow: 0 1.5rem 5rem #05051b85;
+  box-shadow: 0 .65rem 2.5rem #03051c72;
 }
 .brand img { border: 1px solid #899bfe55; }
 .stats-strip { background: #10152c; }
@@ -676,13 +669,7 @@ section[id] { scroll-margin-top: 1.5rem; }
 }
 .policy section:target { border-bottom-color: var(--link); }
 
-@media (max-width: 800px) {
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.35rem;
-    text-align: center;
-  }
-  .hero-art { width: clamp(5.4rem, 19vw, 8rem); grid-row: 1; }
-  .landing-page .hero p { margin-inline: auto; }
-  .landing-page .hero .actions { justify-content: center; }
+@media (max-width: 670px) {
+  .landing-page .hero { min-height: max(35rem, 88svh); }
+  .hero-logo { margin-bottom: 1rem; }
 }
