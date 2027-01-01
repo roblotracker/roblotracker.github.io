@@ -31,6 +31,23 @@ code {
 }
 
 .wrap { width: min(var(--width), calc(100% - 3rem)); margin-inline: auto; }
+.release-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding: .85rem 1.15rem;
+  margin-top: 1rem;
+  border: 1px solid #405aab;
+  border-radius: .8rem;
+  background: #182750;
+}
+.release-banner span { color: var(--muted); }
+.release-banner a { margin-left: auto; font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) {
+  .release-banner { align-items: flex-start; flex-direction: column; }
+  .release-banner a { margin-left: 0; }
+}
 .skip { position: fixed; top: -5rem; left: .75rem; z-index: 5; background: white; color: #101219; padding: .5rem .8rem; }
 .skip:focus { top: .45rem; }
 section[id] { scroll-margin-top: 1.5rem; }
