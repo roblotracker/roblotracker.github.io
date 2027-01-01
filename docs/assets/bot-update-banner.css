@@ -1,0 +1,15 @@
+.bot-update-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem 1rem;
+  padding: .75rem 1rem;
+  background: #172b63;
+  color: #f5f7ff;
+  border-bottom: 1px solid #4563ad;
+  font: 500 .95rem/1.5 system-ui, sans-serif;
+  text-align: center;
+}
+.bot-update-banner a { color: #fff; font-weight: 700; text-underline-offset: .2em; }
+.bot-update-banner a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
