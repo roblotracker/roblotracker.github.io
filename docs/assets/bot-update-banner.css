@@ -1,53 +1,70 @@
-/* The announcement forms the lower edge of the navigation surface. */
-.site-header .top {
-  flex-wrap: wrap;
-  gap: .55rem 1rem;
-  padding: .5rem .8rem 0 1rem;
-  overflow: hidden;
+/* A single, opaque navigation surface keeps page content from showing through. */
+.site-header {
+  position: sticky;
+  inset: 0 0 auto;
+  z-index: 3;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: #121827;
+  border-bottom: 1px solid #29354c;
+  pointer-events: auto;
 }
+.site-header .top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 1.25rem;
+  width: min(var(--width), calc(100% - 2rem));
+  min-height: 0;
+  padding: .65rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.site-header .nav { justify-content: flex-end; }
 .nav-announcement {
-  flex: 0 0 calc(100% + 1.8rem);
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .5rem 1rem;
-  margin-inline: -1rem -.8rem;
-  padding: .48rem 1rem;
-  border-top: 1px solid #50669b60;
-  background: #23365a;
-  color: #d9e4ff;
-  font: 500 .82rem/1.4 system-ui, sans-serif;
+  margin-top: .65rem;
+  padding: .55rem 0;
+  border-top: 1px solid #29354c;
+  color: #bfcce3;
+  font: 500 .83rem/1.4 system-ui, sans-serif;
 }
 .nav-announcement-copy {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .22rem .5rem;
+  gap: .25rem .5rem;
 }
 .announcement-label {
-  padding: .15rem .42rem;
+  padding: .16rem .45rem;
   border-radius: .3rem;
-  background: #39558a;
-  color: #edf3ff;
-  font-size: .68rem;
+  background: #263b64;
+  color: #dbe7ff;
+  font-size: .69rem;
   font-weight: 700;
-  letter-spacing: .025em;
 }
-.nav-announcement strong { color: #fff; font-weight: 700; }
+.nav-announcement strong { color: #f3f6ff; }
 .nav-announcement a {
   flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  color: #c6d8ff;
+  color: #afc8ff;
   font-weight: 700;
   text-decoration: none;
-  border-radius: .3rem;
 }
-.nav-announcement a:hover { color: white; text-decoration: underline; text-underline-offset: .2em; }
+.nav-announcement a:hover { color: white; text-decoration: underline; }
 .nav-announcement a:focus-visible { outline: 2px solid #b6d0ff; outline-offset: 3px; }
-.site-header { --nav-offset: 9rem; }
-html:has(.nav-announcement) { --nav-offset: 9rem; }
+html:has(.nav-announcement) { --nav-offset: 8rem; }
+.site-header + main { padding-top: 0; }
+.landing-page .hero-inner {
+  padding-block: 2rem 2.4rem;
+}
+.landing-page .hero { min-height: calc(100svh - 8rem); }
 .bot-update-banner {
   display: flex;
   flex-wrap: wrap;
@@ -61,17 +78,22 @@ html:has(.nav-announcement) { --nav-offset: 9rem; }
   font: 500 .9rem/1.5 system-ui, sans-serif;
   text-align: center;
 }
-.bot-update-banner a { color: #fff; font-weight: 700; text-underline-offset: .2em; }
+.bot-update-banner a { color: #fff; font-weight: 700; }
 @media (max-width: 670px) {
-  .site-header .top { gap: .35rem .45rem; padding: .5rem .65rem 0; }
-  .nav-announcement {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    margin-inline: -.65rem;
-    padding: .5rem .65rem;
-    font-size: .75rem;
+  .site-header .top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .3rem .4rem;
+    width: calc(100% - 1.25rem);
+    padding: .5rem 0 0;
   }
-  .announcement-label { display: none; }
-  .announcement-detail { display: none; }
-  html:has(.nav-announcement) { --nav-offset: 10rem; }
+  .site-header .nav { justify-content: space-between; }
+  .nav-announcement { margin-top: 0; padding: .5rem 0; font-size: .76rem; }
+  .announcement-label, .announcement-detail { display: none; }
+  html:has(.nav-announcement) { --nav-offset: 11rem; }
+  .landing-page .hero-inner { padding-block: 1.5rem; }
+  .landing-page .hero { min-height: calc(100svh - 11rem); }
+}
+@media (max-width: 360px) {
+  .site-header .brand { gap: .35rem; font-size: .88rem; }
+  .site-header .brand img { width: 27px; height: 27px; }
 }
