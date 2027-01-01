@@ -1,38 +1,53 @@
-/* The bot update lives beside the wordmark in the navigation bar. */
-.nav-brand-group {
+/* The announcement forms the lower edge of the navigation surface. */
+.site-header .top {
+  flex-wrap: wrap;
+  gap: .55rem 1rem;
+  padding: .5rem .8rem 0 1rem;
+  overflow: hidden;
+}
+.nav-announcement {
+  flex: 0 0 calc(100% + 1.8rem);
   display: flex;
   align-items: center;
-  gap: .65rem;
-  flex: none;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-inline: -1rem -.8rem;
+  padding: .48rem 1rem;
+  border-top: 1px solid #50669b60;
+  background: #23365a;
+  color: #d9e4ff;
+  font: 500 .82rem/1.4 system-ui, sans-serif;
 }
-.bot-update-link {
+.nav-announcement-copy {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .22rem .5rem;
+}
+.announcement-label {
+  padding: .15rem .42rem;
+  border-radius: .3rem;
+  background: #39558a;
+  color: #edf3ff;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+.nav-announcement strong { color: #fff; font-weight: 700; }
+.nav-announcement a {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: .38rem;
-  min-height: 30px;
-  padding: .22rem .58rem;
-  border: 1px solid #5674bf;
-  border-radius: 999px;
-  background: #233967;
-  color: #dbe7ff;
-  font: 650 .76rem/1.2 system-ui, sans-serif;
+  gap: .4rem;
+  color: #c6d8ff;
+  font-weight: 700;
   text-decoration: none;
-  white-space: nowrap;
-  transition: background .18s ease, border-color .18s ease, color .18s ease;
+  border-radius: .3rem;
 }
-.bot-update-link:hover, .bot-update-link:focus-visible {
-  background: #304d87;
-  border-color: #91b3ff;
-  color: white;
-}
-.bot-update-link:focus-visible { outline: 2px solid #a5c5ff; outline-offset: 3px; }
-.bot-update-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #82adff;
-  box-shadow: 0 0 0 3px #82adff22;
-}
+.nav-announcement a:hover { color: white; text-decoration: underline; text-underline-offset: .2em; }
+.nav-announcement a:focus-visible { outline: 2px solid #b6d0ff; outline-offset: 3px; }
+.site-header { --nav-offset: 9rem; }
+html:has(.nav-announcement) { --nav-offset: 9rem; }
 .bot-update-banner {
   display: flex;
   flex-wrap: wrap;
@@ -47,17 +62,16 @@
   text-align: center;
 }
 .bot-update-banner a { color: #fff; font-weight: 700; text-underline-offset: .2em; }
-.bot-update-banner a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 @media (max-width: 670px) {
-  .nav-brand-group { gap: .35rem; min-width: 0; }
-  .bot-update-link { padding: .2rem .42rem; gap: .25rem; font-size: .69rem; min-height: 27px; }
-  .bot-update-dot { width: 5px; height: 5px; box-shadow: none; }
-}
-@media (max-width: 370px) {
-  .bot-update-dot, .bot-update-link span:last-child { display: none; }
-  .nav-brand-group .brand { gap: .3rem; font-size: .88rem; }
-  .nav-brand-group .brand img { width: 27px; height: 27px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bot-update-link { transition: none; }
+  .site-header .top { gap: .35rem .45rem; padding: .5rem .65rem 0; }
+  .nav-announcement {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-inline: -.65rem;
+    padding: .5rem .65rem;
+    font-size: .75rem;
+  }
+  .announcement-label { display: none; }
+  .announcement-detail { display: none; }
+  html:has(.nav-announcement) { --nav-offset: 10rem; }
 }
