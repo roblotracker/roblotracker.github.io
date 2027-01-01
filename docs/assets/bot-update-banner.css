@@ -1,15 +1,63 @@
+/* The bot update lives beside the wordmark in the navigation bar. */
+.nav-brand-group {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex: none;
+}
+.bot-update-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  min-height: 30px;
+  padding: .22rem .58rem;
+  border: 1px solid #5674bf;
+  border-radius: 999px;
+  background: #233967;
+  color: #dbe7ff;
+  font: 650 .76rem/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.bot-update-link:hover, .bot-update-link:focus-visible {
+  background: #304d87;
+  border-color: #91b3ff;
+  color: white;
+}
+.bot-update-link:focus-visible { outline: 2px solid #a5c5ff; outline-offset: 3px; }
+.bot-update-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #82adff;
+  box-shadow: 0 0 0 3px #82adff22;
+}
 .bot-update-banner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: .35rem 1rem;
-  padding: .75rem 1rem;
+  padding: .65rem 1rem;
   background: #172b63;
   color: #f5f7ff;
   border-bottom: 1px solid #4563ad;
-  font: 500 .95rem/1.5 system-ui, sans-serif;
+  font: 500 .9rem/1.5 system-ui, sans-serif;
   text-align: center;
 }
 .bot-update-banner a { color: #fff; font-weight: 700; text-underline-offset: .2em; }
 .bot-update-banner a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (max-width: 670px) {
+  .nav-brand-group { gap: .35rem; min-width: 0; }
+  .bot-update-link { padding: .2rem .42rem; gap: .25rem; font-size: .69rem; min-height: 27px; }
+  .bot-update-dot { width: 5px; height: 5px; box-shadow: none; }
+}
+@media (max-width: 370px) {
+  .bot-update-dot, .bot-update-link span:last-child { display: none; }
+  .nav-brand-group .brand { gap: .3rem; font-size: .88rem; }
+  .nav-brand-group .brand img { width: 27px; height: 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-update-link { transition: none; }
+}

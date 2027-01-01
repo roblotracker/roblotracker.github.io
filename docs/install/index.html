@@ -13,18 +13,18 @@
   <script src="../assets/page-progress.js?v=1" async></script>
   <link rel="stylesheet" href="../assets/site.css?v=navy-redesign">
   <script src="../assets/install.js?v=install-and-guide" defer></script>
-  <link rel="stylesheet" href="../assets/bot-update-banner.css">
+  <link rel="stylesheet" href="../assets/bot-update-banner.css?v=2">
 </head>
 <body class="install-page">
-  <aside class="bot-update-banner" aria-label="RobloTracker bot update">
-    <strong>We’ve switched bots</strong>
-    <span>Use the new verified RobloTracker bot for future installs.</span>
-    <a href="https://discord.com/oauth2/authorize?client_id=1588024134187753697&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Add the new bot <span aria-hidden="true">→</span></a>
-  </aside>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap top">
-      <a class="brand" href="../"><img src="../assets/rt-navy-logo.webp" alt="" width="34" height="34"><span class="brand-name">RobloTracker</span></a>
+      <div class="nav-brand-group">
+        <a class="brand" href="../"><img src="../assets/rt-navy-logo.webp" alt="" width="34" height="34"><span class="brand-name">RobloTracker</span></a>
+        <a class="bot-update-link" href="https://discord.com/oauth2/authorize?client_id=1588024134187753697&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer" aria-label="We switched bots. Add the new verified RobloTracker bot" title="We switched bots. Add the new verified RobloTracker bot">
+          <span class="bot-update-dot" aria-hidden="true"></span><span>New bot</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
       <nav class="nav" aria-label="Main navigation">
         <a href="../#features">Features</a>
         <a href="../#commands">Commands</a>
