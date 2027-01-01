@@ -97,3 +97,16 @@ html:has(.nav-announcement) { --nav-offset: 8rem; }
   .site-header .brand { gap: .35rem; font-size: .88rem; }
   .site-header .brand img { width: 27px; height: 27px; }
 }
+
+/* The dashboard uses the same notice within its own sticky header. */
+.dashboard-header .nav-announcement {
+  margin: 0;
+  padding: .55rem clamp(.75rem, 2vw, 1.5rem);
+  background: #151d30;
+}
+.dashboard-page { --desk-header: 6.6rem; }
+.dashboard-header .dashboard-top { min-height: 4rem; }
+@media (max-width: 670px) {
+  .dashboard-header .nav-announcement { font-size: .76rem; }
+  .dashboard-page { --desk-header: 7rem; }
+}

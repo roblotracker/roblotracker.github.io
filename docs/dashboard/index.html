@@ -12,14 +12,9 @@
   <link rel="stylesheet" href="../assets/site.css?v=navy-redesign">
   <link rel="stylesheet" href="../assets/dashboard.css?v=navy-redesign">
   <script src="../assets/dashboard.js?v=site-handoff" type="module"></script>
-  <link rel="stylesheet" href="../assets/bot-update-banner.css">
+  <link rel="stylesheet" href="../assets/bot-update-banner.css?v=5">
 </head>
 <body class="dashboard-page">
-  <aside class="bot-update-banner" aria-label="RobloTracker bot update">
-    <strong>We’ve switched bots</strong>
-    <span>Use the new verified RobloTracker bot for future installs.</span>
-    <a href="https://discord.com/oauth2/authorize?client_id=1588024134187753697&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Add the new bot <span aria-hidden="true">→</span></a>
-  </aside>
   <a class="skip" href="#content">Skip to dashboard</a>
   <header class="dashboard-header">
     <div class="dashboard-top">
@@ -42,6 +37,10 @@
         <button id="lock" class="button small secondary" type="button" hidden>Sign out</button>
       </div>
     </div>
+    <aside class="nav-announcement" aria-label="RobloTracker announcement">
+        <div class="nav-announcement-copy"><span class="announcement-label">Update</span><strong>RobloTracker is now verified on Discord.</strong><span class="announcement-detail"> We’ve switched to the new bot.</span></div>
+        <a href="https://discord.com/oauth2/authorize?client_id=1588024134187753697&amp;scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Add new bot <span aria-hidden="true">→</span></a>
+    </aside>
   </header>
   <main class="dashboard" id="content" data-panel="access" data-sidebar="expanded" tabindex="-1">
     <aside class="workspace-rail" id="workspace-rail">
